@@ -21,12 +21,23 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Kör intromeddelande
+        run: echo Sätt upp Python
+
+      - name: Sätt upp Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Konfirmera Python uppsatt
+        run: echo Python uppsatt
+
+      - name: Kör meddelande inför testservice
         run: echo Running test service
 
       - name: Kör testservice
         run: |
-          python main.py
-          echo Kommando 'python main.py' erhöll exitkod $?
+          python src/main.py
+          echo Kommando 'python src/main.py' erhöll exitkod $?
 
       - name: Kör avslutande meddelande
         run: echo Avslutar pipeline
